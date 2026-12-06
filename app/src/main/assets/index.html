@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090c">
+<title>Connectivity Test</title>
+<style>
+:root{color-scheme:dark;--bg:#090d14;--panel:#111823;--line:#253044;--muted:#99a7ba;--blue:#79a9ff;--green:#60dca8;--red:#ff9da2;--yellow:#f5cd79}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#16243b 0,transparent 480px),var(--bg);color:#eef3fa;font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}main{max-width:1000px;margin:auto;padding:32px 20px 40px}button{font:inherit;cursor:pointer;transition:background .15s,border-color .15s}button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}button:disabled{opacity:.65;cursor:wait}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase}.top span:last-child{letter-spacing:.04em}.panel,.service{background:var(--panel);border:1px solid var(--line);border-radius:16px}.panel{padding:24px;margin-bottom:22px}.intro{display:flex;align-items:center;gap:15px}.globe{width:52px;height:52px;border-radius:15px;background:#1d3458;color:var(--blue);display:grid;place-items:center;flex:none}.globe svg{width:28px;height:28px}h1{font-size:26px;letter-spacing:-.035em;line-height:1.2;margin:0 0 6px}.sub{color:var(--muted);font-size:13px}.filters{display:flex;gap:6px;flex-wrap:wrap;margin:24px 0 14px}.chip{border:1px solid var(--line);background:#151e2b;color:#b9c5d5;border-radius:9px;padding:8px 13px;font-weight:600}.chip.active{border-color:#537dbb;background:#233b60;color:#e2edff}.chip:hover,.copy:hover{background:#223149}.actions{display:flex;gap:9px;align-items:stretch}.route{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px}.route:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--blue)}.run{flex:1;border:0;background:var(--blue);color:#0b1b33;border-radius:10px;padding:12px;font-weight:750}.run:hover{background:#a2c5ff}.copy{border:1px solid var(--line);background:#182233;color:#e5efff;border-radius:10px;padding:10px 15px;font-weight:600}.note{color:var(--muted);font-size:12px;margin:12px 0 0}.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:20px}.counter{background:#0d141e;border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--muted);font-size:11px}.counter strong{display:block;font-size:23px;line-height:1.2;color:#edf3fc;font-variant-numeric:tabular-nums}.counter.good strong{color:var(--green)}.counter.bad strong{color:var(--red)}.progress{height:4px;border-radius:5px;background:#253044;margin-top:12px;overflow:hidden}.progress i{display:block;height:100%;background:var(--blue);transition:width .25s}.section-head{display:flex;justify-content:space-between;align-items:center;margin:0 2px 12px;color:var(--muted);font-size:12px}.section-head strong{color:#e5edf8;font-size:15px}#services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.service{display:flex;align-items:center;gap:11px;padding:14px;min-height:86px}.logo{width:40px;height:40px;border-radius:11px;background:#202c3e;color:#dbe8ff;display:grid;place-items:center;font-size:20px;font-weight:800;flex:none}.info{min-width:0;flex:1}.name{font-weight:650;font-size:14px}.category,.detail{font-size:11px;color:var(--muted);overflow-wrap:anywhere}.detail{margin-top:4px}.status{background:#202a39;border-radius:7px;padding:5px 8px;font-size:10px;font-weight:700;color:#b8c5d6;white-space:nowrap}.status.ready{color:var(--green);background:#15372d}.status.error,.status.timeout{color:var(--red);background:#39242d}.status.testing{color:var(--yellow);background:#3b3020}footer{color:var(--muted);font-size:12px;margin-top:22px}details{border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer} @media(max-width:650px){main{padding:20px 12px 30px}.panel{padding:16px}#services{grid-template-columns:1fr}h1{font-size:23px}.counter{padding:8px}.counter strong{font-size:20px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.log-panel{margin-top:22px;padding:18px}.log-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.log-title{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}.log-title svg{width:15px;height:15px;color:var(--blue)}.log-tools{display:flex;gap:6px;flex-wrap:wrap}.log-tools button,.log-tools select{font:inherit;font-size:12px;color:#dce7f7;background:#182233;border:1px solid var(--line);border-radius:8px;padding:7px 10px}.log-tools button:hover{background:#263650}.log-window{height:240px;overflow:auto;background:#090e16;border:1px solid var(--line);border-radius:10px;padding:10px;font:11px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;scrollbar-color:#394b64 #090e16}.log-line{display:grid;grid-template-columns:88px 58px minmax(0,1fr);gap:8px;padding:5px 3px;border-bottom:1px solid #182131;overflow-wrap:anywhere}.log-time{color:#8291a7}.log-level{font-weight:700;color:var(--blue)}.log-level.ok{color:var(--green)}.log-level.warn{color:var(--yellow)}.log-level.error{color:var(--red)}.log-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;color:var(--muted);font-size:11px}.log-foot label{display:flex;align-items:center;gap:5px}.log-foot input{accent-color:var(--blue)}.empty-log{color:var(--muted);padding:15px}.run-info{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:8px}.service:hover{border-color:#405574}.status.ready{background:#13382c}.log-panel[hidden]{display:none}@media(max-width:650px){.log-panel{padding:12px}.log-line{grid-template-columns:70px 43px minmax(0,1fr);gap:5px;font-size:10px}.log-tools{width:100%}.log-window{height:220px}}
+.target-url{display:block;color:var(--blue);font:11px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;text-decoration:none;margin-top:3px}.target-url:hover{text-decoration:underline}.music-check{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.music-check select{max-width:100%;background:#182233;color:#e5efff;border:1px solid var(--line);border-radius:7px;padding:5px;font:11px system-ui}.music-check a{color:var(--blue);font-size:11px}.music-note{font-size:11px;color:var(--muted);margin-top:5px}.service:has(.music-check){align-items:flex-start}.log-message{white-space:pre-wrap}
+.service{position:relative;align-items:flex-start;flex-wrap:wrap;border-left:3px solid var(--line)}.service[data-status="READY"],.service[data-status="HOST"]{border-left-color:var(--green)}.service[data-status="ERROR"],.service[data-status="TIMEOUT"]{border-left-color:var(--yellow)}.service[data-status="TESTING"]{border-left-color:var(--blue)}.service .info{flex:1 1 calc(100% - 55px)}.service .status{margin-left:51px;font-size:11px;letter-spacing:.035em}.status.error,.status.timeout{color:var(--yellow);background:#3b3020}.probe-report:empty{display:none}.probe-report{margin-top:9px;display:grid;gap:5px}.attempt{background:#0b121d;padding:7px 9px;border-radius:7px;font-size:11px;display:grid;gap:2px;overflow-wrap:anywhere}.attempt a{color:var(--blue);text-decoration:none}.attempt small{color:var(--muted);font-size:10px}.pass{color:var(--green)}.uncertain{color:var(--yellow)}
+.logo{position:relative;overflow:hidden;background:#f3f5f8;color:#273345}.logo img{width:28px;height:28px;object-fit:contain;display:block}.logo .brand-fallback{font-size:20px}.logo .music-mark{position:absolute;right:1px;bottom:1px;background:#263348;color:white;border:1px solid #fff;border-radius:5px;font-size:11px;line-height:15px;width:16px;text-align:center}
+
+.network-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 0}.network-grid>div{background:#0d141e;border:1px solid var(--line);border-radius:12px;padding:12px;overflow-wrap:anywhere}.network-grid small{display:block;color:var(--muted)}.network-grid strong{font-size:15px;font-variant-numeric:tabular-nums}.actions{flex-wrap:wrap}.actions button{min-height:44px}.dns-line{font-size:11px;color:#a8b9d0;overflow-wrap:anywhere;margin-top:5px}.status{align-self:flex-start}.service{align-items:flex-start}.service[data-status=ERROR] .status{color:var(--yellow);background:#3b3020}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.toolbar input,.toolbar select{background:#111823;border:1px solid var(--line);color:inherit;border-radius:9px;padding:9px;min-width:0;font:inherit}.toolbar input{flex:1}.report-tip{font-size:11px;color:var(--muted)}@media(max-width:500px){.network-grid{grid-template-columns:1fr}.actions .run{flex-basis:100%}.actions .copy{flex:1}}
+.ip-country{display:flex;align-items:center;gap:7px;font-size:13px;margin:5px 0;color:#dce7f7;font-weight:600}.ip-country .flag{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:19px;line-height:1.3}.attempt-details{margin-top:8px;padding-top:6px;font-size:11px;color:var(--muted)}.service .info{flex:1 1 0}.service .status{margin-left:0;max-width:100%;font-size:10px}.service{gap:9px;flex-wrap:nowrap}.status{white-space:normal;text-align:center}.actions .run{min-width:150px}.top{margin-bottom:12px}@media(max-width:400px){.service .status{max-width:83px}.service{padding:11px}}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><span>Network diagnostics</span><span id="totalServices"></span></div>
+ <section class="panel">
+  <div class="intro"><div class="globe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg></div><div><h1>Connectivity Test</h1><div class="sub">Check host reachability for AI, streaming, messaging, gaming, apps and developer services.</div></div></div>
+  <div class="filters" id="filters">
+   <button class="chip active" data-filter="All">All</button>
+   <button class="chip" data-filter="AI">AI</button><button class="chip" data-filter="Streaming">Streaming</button>
+   <button class="chip" data-filter="Social">Social</button><button class="chip" data-filter="Developer">Developer</button><button class="chip" data-filter="Messaging">Messaging</button><button class="chip" data-filter="Apps &amp; work">Apps &amp; work</button><button class="chip" data-filter="Gaming">Gaming</button><button class="chip" data-filter="Network">Network</button>
+  </div>
+  <div class="actions">
+   
+   <button class="run" id="run">Run check</button>
+   <button class="copy" id="pdf">Full PDF</button><button class="copy" id="minimalPdf">Customer PDF</button><button class="copy" id="retry">Retry unverified</button><button class="copy" id="copy" title="Copy results" aria-label="Copy results">Copy results</button>
+  </div>
+  <div class="note" id="modeNote"><span class="route">Current browser route · uses active VPN or system proxy</span></div>
+  <div class="network-grid"><div><small>Public egress IP (ipify)</small><strong id="publicIP">Not measured</strong><div id="ipCountry" class="ip-country" aria-live="polite">Country not measured</div><small id="ipTime">Measured when a check starts</small></div><div><small>Destination IP lookup</small><strong>DNS A / AAAA</strong><small>Cloudflare DNS over HTTPS · not the actual connected peer</small></div></div><p class="report-tip">Checks contact service URLs, ipify for public IP, Cloudflare for DNS, and ipwho.is for IP country geolocation. PDF reports include your public IP; review before sharing.</p><div class="summary" id="summary" aria-live="polite"><span class="counter">Ready to test</span></div>
+ <div class="progress" role="progressbar" aria-label="Checks completed" aria-valuemin="0" aria-valuemax="56" aria-valuenow="0"><i style="width:0%"></i></div>
+ <div class="run-info"><span id="runInfo">No checks run yet</span><span id="runElapsed"></span></div>
+ </section>
+ <div class="section-head"><strong>Services</strong><span id="visibleCount"></span></div>
+ <div class="toolbar"><input id="search" type="search" placeholder="Search services or URLs" aria-label="Search services"><select id="sort" aria-label="Sort services"><option value="default">Default order</option><option value="fast">Fastest response</option><option value="slow">Slowest response</option><option value="failed">Unverified first</option></select></div><div id="services"></div>
+ <section class="panel log-panel" aria-label="Diagnostic log">
+  <div class="log-head"><div class="log-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3m6 0h4"/></svg>Diagnostic log</div><div class="log-tools"><select id="logFilter" aria-label="Filter log"><option value="all">All events</option><option value="ok">Success</option><option value="fail">Warnings & errors</option><option value="info">Info</option></select><button id="copyLog">Copy</button><button id="saveLog">Export .txt</button><button id="clearLog">Clear</button></div></div>
+  <div class="log-window" id="logWindow" role="log" aria-live="polite" aria-relevant="additions"></div>
+  <div class="log-foot"><span id="logCount">0 events</span><label><input type="checkbox" id="autoScroll" checked>Auto-scroll</label></div>
+ </section>
+ <footer>
+  <details><summary>About these results and browser limitations</summary><p> this standalone HTML can test whether a service host responds over your current IP, but browsers restrict reading many services' HTTP status and region-denial messages (CORS). A successful connection does not prove that an account or streaming catalogue is region-eligible. For reliable READY / REGION BLOCKED classification and a real separate proxy route, use a small CORS-enabled backend/proxy checker. This page does not silently claim those results.</p></details>
+ </footer>
+</main>
+<script>
+const targets=[
+ ["ChatGPT / OpenAI","AI","◎","https://chatgpt.com/"],
+ ["Claude (Anthropic)","AI","✳","https://claude.ai/"],
+ ["Google Gemini","AI","✦","https://gemini.google.com/"],
+ ["Grok (xAI)","AI","◉","https://grok.com/"],
+ ["Perplexity AI","AI","⌕","https://www.perplexity.ai/"],
+ ["OpenRouter","AI","◉","https://openrouter.ai/"],
+ ["Netflix","Streaming","N","https://www.netflix.com/"],
+ ["YouTube","Streaming","▶","https://www.youtube.com/"],
+ ["Disney+","Streaming","✧","https://www.disneyplus.com/"],
+ ["Spotify","Streaming","≋","https://open.spotify.com/"],
+ ["Twitch","Streaming","▣","https://www.twitch.tv/"],
+ ["TikTok","Streaming","♪","https://www.tiktok.com/"],
+ ["Instagram","Social","◎","https://www.instagram.com/"],
+ ["Instagram Music","Social","♫","https://www.instagram.com/api/v1/music/"],
+ ["Telegram","Messaging","➤","https://web.telegram.org/"],
+ ["Discord","Messaging","◉","https://discord.com/"],
+ ["X (Twitter)","Social","𝕏","https://x.com/"],
+ ["Reddit","Social","●","https://www.reddit.com/"],
+ ["Google","Developer","G","https://www.google.com/"],
+ ["GitHub","Developer","⌘","https://github.com/"],
+ ["Cloudflare","Developer","☁","https://www.cloudflare.com/"],
+ ["Docker Hub","Developer","◈","https://hub.docker.com/"],
+ ["npm Registry","Developer","▣","https://registry.npmjs.org/"],
+ ["Wikipedia","Developer","W","https://www.wikipedia.org/"],
+ ["DeepSeek", "AI", "D", "https://chat.deepseek.com/"],
+ ["Microsoft Copilot", "AI", "C", "https://copilot.microsoft.com/"],
+ ["Hugging Face", "AI", "🤗", "https://huggingface.co/"],
+ ["Poe", "AI", "P", "https://poe.com/"],
+ ["Prime Video", "Streaming", "P", "https://www.primevideo.com/"],
+ ["HBO Max", "Streaming", "M", "https://www.hbomax.com/"],
+ ["Hulu", "Streaming", "H", "https://www.hulu.com/"],
+ ["BBC iPlayer", "Streaming", "B", "https://www.bbc.co.uk/iplayer"],
+ ["Apple TV", "Streaming", "", "https://tv.apple.com/"],
+ ["SoundCloud", "Streaming", "☁", "https://soundcloud.com/"],
+ ["WhatsApp", "Messaging", "W", "https://web.whatsapp.com/"],
+ ["Signal", "Messaging", "S", "https://signal.org/"],
+ ["Messenger", "Messaging", "M", "https://www.messenger.com/"],
+ ["Facebook", "Social", "f", "https://www.facebook.com/"],
+ ["Threads", "Social", "@", "https://www.threads.com/"],
+ ["Snapchat", "Social", "S", "https://www.snapchat.com/"],
+ ["Google Play", "Apps & work", "▶", "https://play.google.com/"],
+ ["Apple App Store", "Apps & work", "A", "https://apps.apple.com/"],
+ ["Gmail", "Apps & work", "M", "https://mail.google.com/"],
+ ["Microsoft Outlook", "Apps & work", "O", "https://outlook.live.com/"],
+ ["Google Drive", "Apps & work", "D", "https://drive.google.com/"],
+ ["Zoom", "Apps & work", "Z", "https://zoom.us/"],
+ ["Steam", "Gaming", "S", "https://store.steampowered.com/"],
+ ["Epic Games", "Gaming", "E", "https://store.epicgames.com/"],
+ ["PlayStation", "Gaming", "P", "https://www.playstation.com/"],
+ ["Xbox", "Gaming", "X", "https://www.xbox.com/"],
+ ["GitLab", "Developer", "G", "https://gitlab.com/"],
+ ["PyPI", "Developer", "P", "https://pypi.org/"],
+ ["Stack Overflow", "Developer", "S", "https://stackoverflow.com/"],
+ ["Cloudflare Trace", "Network", "C", "https://www.cloudflare.com/cdn-cgi/trace"],
+ ["Fast.com (website)", "Network", "F", "https://fast.com/"],
+ ["Speedtest (website)", "Network", "S", "https://www.speedtest.net/"]
+];
+const state=new Map(targets.map(t=>[t[0],{status:"PENDING",detail:"Not tested"}]));
+let filter="All",running=false,musicResult="unverified";
+const musicLabels={unverified:"Not verified",available:"Music available (manual)",region:"Region unavailable (manual)",missing:"Music missing (manual)"};
+const $=s=>document.querySelector(s);
+const logs=[];let runNumber=0,activeRun=null;
+function log(level,message){const now=new Date();logs.push({time:now.toISOString(),local:now.toLocaleTimeString('en-GB',{hour12:false})+'.'+String(now.getMilliseconds()).padStart(3,'0'),level,message});if(logs.length>2000)logs.shift();renderLog();}
+function renderLog(){const host=$("#logWindow"),filter=$("#logFilter").value,previous=host.scrollTop;const visible=logs.filter(x=>filter==='all'||(filter==='fail'?['warn','error'].includes(x.level):x.level===filter));host.replaceChildren();for(const x of visible){const row=document.createElement('div');row.className='log-line';for(const [cls,value] of [['log-time',x.local],['log-level '+x.level,x.level.toUpperCase()],['log-message',x.message]]){const span=document.createElement('span');span.className=cls;span.textContent=value;row.append(span)}host.append(row)}if(!visible.length){const empty=document.createElement('div');empty.className='empty-log';empty.textContent='No matching events.';host.append(empty)}$("#logCount").textContent=`${visible.length} of ${logs.length} events · session only`;host.scrollTop=$("#autoScroll").checked?host.scrollHeight:previous;}
+function logText(){return ['Connectivity Test — Diagnostic log','Route: current browser network (VPN/system proxy if active)','Note: browser reachability only; HTTP and region status unavailable.',...logs.map(x=>`[${x.time}] ${x.level.toUpperCase().padEnd(5)} ${x.message}`)].join('\n')}
+async function copyText(value,button){const old=button.textContent;try{if(!navigator.clipboard)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(value);}catch{const field=document.createElement('textarea');field.value=value;field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();let ok=false;try{ok=document.execCommand('copy')}catch{}field.remove();if(!ok){alert(value);return}}button.textContent='Copied';setTimeout(()=>button.textContent=old,1200)}
+$("#logFilter").addEventListener('change',renderLog);$("#autoScroll").addEventListener('change',renderLog);$("#clearLog").addEventListener('click',()=>{logs.length=0;renderLog()});$("#copyLog").addEventListener('click',()=>copyText(logText(),$("#copyLog")));$("#saveLog").addEventListener('click',()=>{if(window.Android){Android.shareLog(logText());return;}const url=URL.createObjectURL(new Blob([logText()],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='connectivity-log-'+new Date().toISOString().replace(/[:.]/g,'-')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+window.addEventListener('online',()=>log('info','Browser reports network online'));window.addEventListener('offline',()=>log('warn','Browser reports network offline'));
+
+// Brand favicons are decorative only; their load result is never a connectivity result.
+const iconDomains={"ChatGPT / OpenAI":"chatgpt.com","Claude (Anthropic)":"claude.ai","Google Gemini":"gemini.google.com","Grok (xAI)":"grok.com","Perplexity AI":"perplexity.ai","OpenRouter":"openrouter.ai","Netflix":"netflix.com","YouTube":"youtube.com","Disney+":"disneyplus.com","Spotify":"open.spotify.com","Twitch":"twitch.tv","TikTok":"tiktok.com","Instagram":"instagram.com","Instagram Music":"instagram.com","Telegram":"telegram.org","Discord":"discord.com","X (Twitter)":"x.com","Reddit":"reddit.com","Google":"google.com","GitHub":"github.com","Cloudflare":"cloudflare.com","Docker Hub":"hub.docker.com","npm Registry":"npmjs.com","Wikipedia":"wikipedia.org"};
+const brandCache=new Map();
+function brandIcon(t,host){
+ const fallback=document.createElement('span');fallback.className='brand-fallback';fallback.textContent=t[2];host.replaceChildren(fallback);host.setAttribute('aria-hidden','true');
+ const domain=iconDomains[t[0]]||new URL(t[3]).hostname;
+ if(!brandCache.has(domain)){
+  const img=new Image();img.alt='';img.referrerPolicy='no-referrer';img.decoding='async';img.src='https://www.google.com/s2/favicons?domain='+encodeURIComponent(domain)+'&sz=64';brandCache.set(domain,img);
+ }
+ const source=brandCache.get(domain);
+ const show=()=>{if(!source.naturalWidth)return;const img=source.cloneNode();host.replaceChildren(img);if(t[0]==='Instagram Music'){const mark=document.createElement('span');mark.className='music-mark';mark.textContent='♫';host.append(mark)}};
+ if(source.complete)show();else source.addEventListener('load',show,{once:true});
+}
+function render(){
+ const host=$("#services");host.innerHTML="";
+ visibleTargets().forEach(t=>{
+  const s=state.get(t[0]),el=document.createElement("div");el.className="service";
+  const cls=["READY","HOST"].includes(s.status)?"ready":s.status==="TIMEOUT"?"timeout":s.status==="ERROR"?"error":s.status==="TESTING"?"testing":"";
+  el.innerHTML=`<div class="logo">${t[2]}</div><div class="info"><div class="name"></div><div class="category"></div><div class="detail"></div></div><span class="status ${cls}"></span>`;
+  brandIcon(t,el.querySelector(".logo"));
+  el.querySelector(".name").textContent=t[0];el.querySelector(".category").textContent=t[1];el.querySelector(".detail").textContent=s.detail;
+  const url=document.createElement('a');url.className='target-url';url.href=t[3];url.target='_blank';url.rel='noopener noreferrer';url.textContent=t[3];url.title='Open exact probe URL';el.querySelector('.category').after(url);
+  el.querySelector(".status").textContent=labels[s.status];
+  el.dataset.status=s.status;
+  const report=document.createElement('div');report.className='probe-report';
+  if(s.attempts)for(const a of s.attempts){const line=document.createElement('div');line.className='attempt';const title=document.createElement('strong');title.className=a.status==='READY'?'pass':'uncertain';title.textContent=(a.url===t[3]?'Primary':'Fallback')+' · '+labels[a.status]+' · '+a.ms+' ms';const link=document.createElement('a');link.href=a.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=a.url;const detail=document.createElement('small');detail.textContent=a.detail;const dns=document.createElement("div");dns.className="dns-line";dns.textContent="DNS IPs: "+dnsText(a.dns);line.append(title,link,detail,dns);report.append(line);}
+  if(s.attempts?.length){const details=document.createElement('details');details.className='attempt-details';const summary=document.createElement('summary');summary.textContent='Endpoint details · '+s.attempts.length+' attempt'+(s.attempts.length===1?'':'s');details.append(summary,report);el.querySelector('.info').append(details);}
+  if(t[0]==='Instagram Music'){
+    const note=document.createElement('div');note.className='music-note';note.textContent='Experimental API route probe only. A response (including login or error) does not establish music availability. In Instagram, open a Story or Reel and search for a licensed song.';
+    const controls=document.createElement('div');controls.className='music-check';const select=document.createElement('select');select.setAttribute('aria-label','Instagram Music manual result');for(const [value,label] of Object.entries(musicLabels)){const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option)}select.value=musicResult;select.addEventListener('change',()=>{musicResult=select.value;log('info','Instagram Music · '+musicLabels[musicResult]);});const link=document.createElement('a');link.href='https://www.instagram.com/';link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open Instagram ↗';controls.append(select,link);el.querySelector('.info').append(note,controls);
+  }
+  host.appendChild(el);
+ });
+ const vals=targets.filter(t=>filter==="All"||t[1]===filter).map(t=>state.get(t[0])),ready=vals.filter(x=>["READY","HOST"].includes(x.status)).length,failed=vals.filter(x=>["ERROR","TIMEOUT"].includes(x.status)).length,testing=vals.filter(x=>x.status==="TESTING").length,pending=vals.length-ready-failed-testing;
+ $("#summary").innerHTML=`<span class="counter good"><strong>${ready}</strong>Reachable</span><span class="counter bad"><strong>${failed}</strong>Unverified / timeout</span><span class="counter"><strong>${testing}</strong>Testing</span><span class="counter"><strong>${pending}</strong>Pending</span>`;
+ const total=activeRun?activeRun.total:vals.length,done=activeRun?activeRun.done:ready+failed;
+ $(".progress i").style.width=`${100*done/total}%`;$(".progress").setAttribute("aria-valuemax",total);$(".progress").setAttribute("aria-valuenow",done);
+ $("#visibleCount").textContent=`${host.children.length} of ${targets.length}`;
+}
+const fallbacks={"DeepSeek":["https://api.deepseek.com/"],"WhatsApp":["https://www.whatsapp.com/"],"Google Play":["https://play.googleapis.com/"],"Claude (Anthropic)":["https://api.anthropic.com/"],"Perplexity AI":["https://api.perplexity.ai/"],"X (Twitter)":["https://api.x.com/"],"npm Registry":["https://www.npmjs.com/"]};
+const labels={READY:"REACHABLE",HOST:"HOST REACHABLE",ERROR:"UNVERIFIED",TIMEOUT:"TIMEOUT",TESTING:"TESTING",PENDING:"PENDING"};
+async function attempt(url){
+ const start=performance.now(),controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+ try{await fetch(url,{mode:"no-cors",cache:"no-store",credentials:"omit",redirect:"follow",signal:controller.signal});return {url,ms:Math.round(performance.now()-start),status:"READY",detail:"Response received; HTTP status unavailable"};}
+ catch(e){return {url,ms:Math.round(performance.now()-start),status:controller.signal.aborted?"TIMEOUT":"ERROR",detail:controller.signal.aborted?"No response within 12 s":"Fetch failed; possible anti-bot or browser/network restriction"};}finally{clearTimeout(timer)}
+}
+async function probe(t){
+ const attempts=[];for(const url of [t[3],...(fallbacks[t[0]]||[])]){
+  log('info',`${t[0]} · Probing ${url}`);
+  const [r,dns]=await Promise.all([attempt(url),resolveDNS(url)]);r.dns=dns;r.egress=await currentIPJob;attempts.push(r);log("info",`${t[0]} · DNS ${new URL(url).hostname} · ${dnsText(dns)}`);
+  log(r.status==='READY'?'ok':'warn',`${t[0]} · ${url} · ${labels[r.status]} · ${r.ms} ms · ${r.detail}`);
+  if(r.status==='READY')return {...r,status:attempts.length===1?'READY':'HOST',detail:attempts.length===1?'Endpoint responded; access not verified':'Alternative endpoint responded; website access not verified',attempts};
+ }
+ const r=attempts.at(-1);return {...r,status:attempts.every(x=>x.status==='TIMEOUT')?'TIMEOUT':'ERROR',detail:'No successful probe; blocking is not confirmed',attempts};
+}
+async function run(retryOnly=false){
+ if(running)return;const chosen=targets.filter(t=>(filter==="All"||t[1]===filter)&&(!retryOnly||["ERROR","TIMEOUT"].includes(state.get(t[0]).status)));if(!chosen.length){log("info","No matching services to check");return;}running=true;$("#retry").disabled=true;$("#pdf").disabled=true;$("#minimalPdf").disabled=true;$("#run").disabled=true;$("#run").textContent="Testing…";
+ const scope=filter+(retryOnly?" / retry":""),start=performance.now();const ipJob=currentIPJob=measureIP();
+ if(chosen.some(t=>t[0]==='Instagram Music'))musicResult="unverified";
+ const run=++runNumber;activeRun={total:chosen.length,done:0};let ok=0,failed=0,next=0;
+ log('info',`Run #${run} started · ${scope} · ${chosen.length} targets · 12 s timeout per attempt · 6 concurrent checks`);
+ $("#runInfo").textContent=`Run #${run} · ${scope} · 0/${chosen.length} complete`;
+ const clock=setInterval(()=>$("#runElapsed").textContent=((performance.now()-start)/1000).toFixed(1)+' s',100);
+ for(const t of chosen)state.set(t[0],{status:'PENDING',detail:'Queued for check'});render();
+ async function worker(){while(next<chosen.length){const t=chosen[next++];state.set(t[0],{status:'TESTING',detail:'Checking from current network route…'});log('info',`#${run} → ${t[0]} · ${t[3]}`);render();const result=await probe(t);state.set(t[0],result);activeRun.done++;if(['READY','HOST'].includes(result.status))ok++;else failed++;log(['READY','HOST'].includes(result.status)?'ok':'warn',`#${run} ${t[0]} · ${labels[result.status]} · ${result.url} · ${result.ms} ms · ${result.detail}`);$("#runInfo").textContent=`Run #${run} · ${scope} · ${activeRun.done}/${chosen.length} complete`;render();}}
+ try{await Promise.all([ipJob,...Array.from({length:Math.min(6,chosen.length)},worker)]);const elapsed=((performance.now()-start)/1000).toFixed(1);log('info',`Run #${run} completed · ${ok} reachable · ${failed} unverified / timeout · ${elapsed} s`);$("#runInfo").textContent=`Run #${run} · ${scope} · complete`;$("#runElapsed").textContent=elapsed+' s';}finally{clearInterval(clock);running=false;$("#retry").disabled=false;$("#pdf").disabled=false;$("#minimalPdf").disabled=false;activeRun=null;$("#run").disabled=false;$("#run").textContent="Run check";render();}
+}
+$("#filters").addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;filter=b.dataset.filter;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));render()});
+
+$("#run").addEventListener("click",()=>run());$("#retry").addEventListener("click",()=>run(true));
+$("#copy").addEventListener("click",async()=>{const out=[`Connectivity Test · ${new Date().toLocaleString()}`,`Mode: Current browser route`,...targets.map(t=>{const s=state.get(t[0]);return `${t[0]} [${t[1]}]: ${labels[s.status]} — ${s.detail}\n  URL: ${t[3]}${(s.attempts||[]).map(a=>`\n  ${a.url} · ${labels[a.status]} · ${a.ms} ms · ${a.detail} · DNS IPs: ${dnsText(a.dns)} · Run egress: ${a.egress||"Unknown"}`).join('')}${t[0]==="Instagram Music"?"\n  Music availability: "+musicLabels[musicResult]:""}`})].join("\n");await copyText(out,$("#copy"))});
+
+let currentIPJob=Promise.resolve('Unknown');
+let publicIP='Unknown',ipMeasuredAt='',ipCountry='Unknown',ipCountryCode='';
+function countryFlag(code){return /^[A-Z]{2}$/.test(code)?String.fromCodePoint(...[...code].map(c=>127397+c.charCodeAt(0))):''}
+async function measureCountry(ip){if(ip==='Unknown')return;const el=$('#ipCountry');el.textContent='Locating IP…';try{const d=await jsonFetch('https://ipwho.is/'+encodeURIComponent(ip));const code=String(d.country_code||'').toUpperCase();if(!d.success||!countryFlag(code)||!d.country)throw Error('Country unavailable');if(publicIP!==ip)return;ipCountry=String(d.country);ipCountryCode=code;const flag=document.createElement('span');flag.className='flag';flag.textContent=countryFlag(code);el.replaceChildren(flag,document.createTextNode(ipCountry+' · '+code));log('info','IP geolocation (ipwho.is): '+ipCountry+' ('+code+')')}catch(e){if(publicIP!==ip)return;el.textContent='Country unavailable';log('warn','IP country lookup unavailable: '+e.message)}}
+const dnsCache=new Map();
+async function jsonFetch(url){const c=new AbortController(),timer=setTimeout(()=>c.abort(),5500);try{const r=await fetch(url,{signal:c.signal,cache:'no-store',credentials:'omit',headers:{Accept:'application/dns-json, application/json'}});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(timer)}}
+async function measureIP(){publicIP='Unknown';ipCountry='Unknown';ipCountryCode='';$('#ipCountry').textContent='Checking country…';ipMeasuredAt=new Date().toISOString();dnsCache.clear();$('#publicIP').textContent='Checking…';try{const d=await jsonFetch('https://api64.ipify.org/?format=json');if(typeof d.ip!=='string'||!/^([0-9a-f:.]+)$/i.test(d.ip))throw Error('Invalid IP response');publicIP=d.ip;log('info','Public egress IP observed by ipify: '+publicIP)}catch(e){log('warn','Public IP lookup unavailable: '+e.message)}$('#publicIP').textContent=publicIP;$('#ipTime').textContent=ipMeasuredAt;if(publicIP==='Unknown')$('#ipCountry').textContent='Country unavailable';else await measureCountry(publicIP);return publicIP}
+function resolveDNS(url){const host=new URL(url).hostname;if(!dnsCache.has(host))dnsCache.set(host,Promise.all(['A','AAAA'].map(async type=>{try{const d=await jsonFetch('https://cloudflare-dns.com/dns-query?name='+encodeURIComponent(host)+'&type='+type);if(d.Status!==0)return {type,ips:[],note:'DNS status '+d.Status};return {type,ips:[...new Set((d.Answer||[]).filter(a=>a.type===(type==='A'?1:28)).map(a=>a.data))],note:''}}catch(e){return {type,ips:[],note:'Lookup unavailable'}}})));return dnsCache.get(host)}
+function dnsText(dns){return dns?dns.map(x=>x.type+': '+(x.ips.join(', ')||x.note||'No records')).join(' | '):'Not measured'}
+function visibleTargets(){const q=$('#search').value.toLowerCase().trim(),sort=$('#sort').value;const rows=targets.filter(t=>(filter==='All'||t[1]===filter)&&[t[0],t[3],t[1]].join(' ').toLowerCase().includes(q));const ms=t=>['READY','HOST'].includes(state.get(t[0]).status)?state.get(t[0]).ms:null;const fail=t=>['ERROR','TIMEOUT'].includes(state.get(t[0]).status)?0:1;if(sort==='failed')rows.sort((a,b)=>fail(a)-fail(b));else if(sort!=='default')rows.sort((a,b)=>ms(a)==null?(ms(b)==null?0:1):ms(b)==null?-1:sort==='fast'?ms(a)-ms(b):ms(b)-ms(a));return rows}
+$('#search').addEventListener('input',render);$('#sort').addEventListener('change',render);
+function pdfReport(){if(running)return;const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));const rows=targets.map(t=>({t,s:state.get(t[0])}));const count=k=>rows.filter(x=>k.includes(x.s.status)).length;const report=window.Android?null:window.open('','_blank');if(!window.Android&&!report){alert('Allow pop-ups to open the printable report.');return}if(report)report.opener=null;const body=`<!doctype html><html><head><meta charset="utf-8"><title>Connectivity report</title><style>@page{size:A4;margin:15mm}*{box-sizing:border-box}body{font:12px/1.5 Arial,sans-serif;color:#182638;margin:25px auto;max-width:900px;padding:0 20px}h1{font-size:29px;margin:0;letter-spacing:-1px}h2{font-size:17px;border-bottom:1px solid #cbd5e1;padding-bottom:6px;margin-top:25px}small,.muted{color:#526477}.topline{border-top:5px solid #245a9b;padding-top:18px}.metrics{display:flex;gap:10px;margin:20px 0}.metrics div{flex:1;border:1px solid #d3dde8;padding:12px;border-radius:6px}.metrics b{display:block;font-size:24px}.entry{break-inside:avoid;border-bottom:1px solid #d3dde8;padding:10px 0}.entry strong{font-size:13px}.state{float:right;font-weight:bold}.good{color:#087749}.warn{color:#9b5800}.attempt{margin:5px 0 0 10px;overflow-wrap:anywhere}.logs{font:9px/1.5 monospace;overflow-wrap:anywhere}.logrow{break-inside:avoid;border-bottom:1px solid #eee;padding:3px 0}button{padding:10px 18px;margin:12px 0;cursor:pointer}@media print{button{display:none}body{margin:0;padding:0;max-width:none}.metrics{break-inside:avoid}}</style></head><body><div class="topline"><small>NETWORK DIAGNOSTICS / CONNECTIVITY TEST V11</small><h1>Connectivity report</h1><div class="muted">Generated ${esc(new Date().toISOString())} · All services · Current session</div></div><button onclick="window.print()">Print / Save as PDF</button><div class="metrics"><div><b>${count(['READY','HOST'])}</b>Responded</div><div><b>${count(['ERROR','TIMEOUT'])}</b>Unverified / timeout</div><div><b>${count(['PENDING','TESTING'])}</b>Pending</div></div><h2>Network information</h2><b>Latest observed public IP:</b> ${esc(publicIP)}<br><b>IP country (estimated):</b> ${esc(countryFlag(ipCountryCode)+" "+ipCountry)}<br><b>Measured:</b> ${esc(ipMeasuredAt||'Not measured')}<br><b>Route:</b> Browser network, including active VPN / system proxy.<br><p class="muted">Public IP is observed by ipify, not necessarily the source IP seen by every service. Destination IPs are Cloudflare DNS A/AAAA answers, not actual remote socket addresses. DNS and service routing may differ. HTTP status, anti-bot challenges and region eligibility cannot be confirmed.</p><h2>Service results</h2>${rows.map(({t,s})=>`<div class="entry"><span class="state ${['READY','HOST'].includes(s.status)?'good':'warn'}">${esc(labels[s.status])}</span><strong>${esc(t[0])}</strong> <small>${esc(t[1])}</small><div>${esc(t[3])}</div><div class="muted">${esc(s.detail)}</div>${(s.attempts||[]).map(a=>`<div class="attempt"><b>${esc(a.url===t[3]?'Primary':'Fallback')} · ${esc(labels[a.status])} · ${esc(a.ms)} ms</b><br>${esc(a.url)}<br>DNS IPs: ${esc(dnsText(a.dns))}<br>Run egress IP: ${esc(a.egress||'Unknown')}<br><small>${esc(a.detail)}</small></div>`).join('')}${t[0]==='Instagram Music'?'<div>Manual music availability: '+esc(musicLabels[musicResult])+'</div>':''}</div>`).join('')}<h2>Diagnostic log</h2><div class="logs">${logs.map(x=>`<div class="logrow">${esc(x.time)} ${esc(x.level.toUpperCase())} ${esc(x.message)}</div>`).join('')}</div><p class="muted">End of report · Results are observational, not proof of full service access.</p></body></html>`;if(window.Android){Android.report(body);}else{report.document.open();report.document.write(body);report.document.close();}}
+$('#pdf').addEventListener('click',pdfReport);
+function minimalPdfReport(){
+ if(running)return;
+ const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+ const rows=targets.map(t=>({t,s:state.get(t[0])}));
+ const count=keys=>rows.filter(x=>keys.includes(x.s.status)).length;
+ const ready=count(['READY']),host=count(['HOST']),unknown=count(['ERROR','TIMEOUT']),pending=count(['PENDING','TESTING']);
+ const tested=rows.length-pending;
+ const mixed=rows.some(({s})=>s.attempts?.some(a=>a.egress!==publicIP));
+ const report=window.Android?null:window.open('','_blank');if(!window.Android&&!report){alert('Allow pop-ups to open the printable report.');return}if(report)report.opener=null;
+ const icon=t=>`<span class="brand"><span>${esc(t[2])}</span><img alt="" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(iconDomains[t[0]]||new URL(t[3]).hostname)}&amp;sz=64" onerror="this.style.display='none'"></span>`;
+ const body=`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>VPN connectivity summary</title><style>
+ @page{size:A4;margin:11mm}*{box-sizing:border-box}body{font:11px/1.3 Arial,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;color:#172334;max-width:720px;margin:24px auto;padding:0 16px}h1{font-size:30px;letter-spacing:-1px;margin:0 0 4px}small,.muted{color:#526174}.kicker{font-size:10px;letter-spacing:1.8px;font-weight:bold;color:#526174;margin-bottom:9px}.header{border-bottom:1px solid #dbe3ec;padding-bottom:8px}.network{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0;overflow-wrap:anywhere}.flag{font-size:28px}.ip{font-size:15px;font-weight:bold}.hero{border:1px solid #dbe3ec;border-radius:10px;padding:9px;margin-bottom:10px;display:flex;align-items:center;gap:18px}.hero strong{font-size:35px;line-height:1;color:#087749;white-space:nowrap}.hero p{margin:3px 0}.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px;row-gap:0}.group-title{grid-column:1/-1;font-size:9px;text-transform:uppercase;letter-spacing:.8px;color:#526174;font-weight:700;padding:6px 0 2px;border-bottom:1px solid #cbd5e1;break-after:avoid}.service{display:flex;align-items:center;gap:4px;min-height:23px;font-size:9px;border-bottom:1px solid #e1e7ef;break-inside:avoid}.brand{position:relative;flex:none;width:15px;height:15px;display:inline-grid;place-items:center;border-radius:4px;background:#eef2f7;font-weight:bold}.brand img{position:absolute;inset:0;width:15px;height:15px;object-fit:contain;background:white;border-radius:3px}.name{flex:1;min-width:0;font-weight:600}.status{font-size:8px;white-space:nowrap}.good{color:#087749}.warn{color:#975500}.foot{margin-top:9px;font-size:9px;color:#526174}button{padding:9px 16px;margin:12px 0;border:1px solid #ccd6e2;border-radius:7px;background:white;cursor:pointer}@media print{body{margin:0;padding:0;max-width:none}button{display:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+ </style></head><body><div class="header"><div class="kicker">VPN · CUSTOMER CONNECTIVITY SUMMARY</div><h1>Connectivity report</h1><div class="muted">${esc(new Date().toLocaleString())}</div></div><button onclick="window.print()">Save as PDF / Print</button><div class="network"><div><small>Public IP · latest observation</small><div class="ip">${esc(publicIP)}</div></div><div><span class="flag">${esc(countryFlag(ipCountryCode)||'🌐')}</span> <b>${esc(ipCountry)}</b></div></div><div class="hero"><strong>${ready+host}/${rows.length}</strong><div><b>Service endpoints responded</b><p class="muted">${ready} primary · ${host} alternative · ${unknown} unverified · ${pending} not tested</p></div></div><div class="services">${[...new Set(rows.map(x=>x.t[1]))].map(cat=>`<div class="group-title">${esc(cat)}</div>`+rows.filter(x=>x.t[1]===cat).map(({t,s})=>{const music=t[0]==='Instagram Music';const good=s.status==='READY'||s.status==='HOST';const status=music?(musicResult==='available'?'✅ Manual':musicResult==='region'||musicResult==='missing'?'⚠ Manual fail':good?'⚠ Manual':s.status==='PENDING'?'—':'⚠'):s.status==='READY'?'✅':s.status==='HOST'?'◉ Alt.':s.status==='PENDING'?'—':s.status==='TIMEOUT'?'⚠ Timeout':'⚠';return `<div class="service">${icon(t)}<span class="name">${esc(t[0])}</span><span class="status ${good&&!music||music&&musicResult==='available'?'good':'warn'}">${esc(status)}</span></div>`}).join('')).join('')}</div><div class="foot">${mixed?'Results include different or unknown egress IP observations. ':''} ${tested===0?'No tests completed. ':''}✅ Primary response · ◉ Alternative host · ⚠ Unverified · — Not tested. Browser reachability snapshot; does not guarantee login, streaming, regional access or VPN use. Music availability requires manual confirmation. Full technical report available separately.</div></body></html>`;
+ if(window.Android){Android.report(body);}else{report.document.open();report.document.write(body);report.document.close();}
+}
+$('#minimalPdf').addEventListener('click',minimalPdfReport);
+
+
+render();
+$("#totalServices").textContent=`${targets.length} services`;
+log("info",`Diagnostic session initialized · ${targets.length} services available`);
+log("info","Browser reachability only; HTTP status and regional access cannot be verified.");
+</script>
+</body></html>

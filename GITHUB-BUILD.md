@@ -1,0 +1,2 @@
+# Build on GitHub
+Upload extracted contents to repository root (including .github). If your file manager hides .github, create .github/workflows/build-apk.yml manually using the included workflow. Open Actions > Build Android APK > Run workflow. Download Connectivity-Test-APK from Artifacts after a successful run. Extract the APK from the artifact ZIP. This is a debug build for testing, not a production signed release. Workflow not executed in this environment.
